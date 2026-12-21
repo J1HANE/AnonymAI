@@ -1,0 +1,116 @@
+{
+  "target_classes": [
+    "NAME",
+    "EMAIL",
+    "PHONE",
+    "ADDRESS",
+    "ID",
+    "CARD",
+    "IBAN"
+  ],
+  "ai4privacy_mapping": {
+    "GIVENNAME": "NAME",
+    "SURNAME": "NAME",
+    "EMAIL": "EMAIL",
+    "TELEPHONENUM": "PHONE",
+    "BUILDINGNUM": "ADDRESS",
+    "STREET": "ADDRESS",
+    "ZIPCODE": "ADDRESS",
+    "CITY": "ADDRESS",
+    "IDCARDNUM": "ID",
+    "PASSPORTNUM": "ID",
+    "DRIVERLICENSENUM": "ID",
+    "SOCIALNUM": "ID",
+    "TAXNUM": "ID",
+    "CREDITCARDNUMBER": "CARD"
+  },
+  "bio_labels": [
+    "O",
+    "B-NAME",
+    "I-NAME",
+    "B-EMAIL",
+    "I-EMAIL",
+    "B-PHONE",
+    "I-PHONE",
+    "B-ADDRESS",
+    "I-ADDRESS",
+    "B-ID",
+    "I-ID",
+    "B-CARD",
+    "I-CARD",
+    "B-IBAN",
+    "I-IBAN"
+  ],
+  "label2id": {
+    "O": 0,
+    "B-NAME": 1,
+    "I-NAME": 2,
+    "B-EMAIL": 3,
+    "I-EMAIL": 4,
+    "B-PHONE": 5,
+    "I-PHONE": 6,
+    "B-ADDRESS": 7,
+    "I-ADDRESS": 8,
+    "B-ID": 9,
+    "I-ID": 10,
+    "B-CARD": 11,
+    "I-CARD": 12,
+    "B-IBAN": 13,
+    "I-IBAN": 14
+  },
+  "id2label": {
+    "0": "O",
+    "1": "B-NAME",
+    "2": "I-NAME",
+    "3": "B-EMAIL",
+    "4": "I-EMAIL",
+    "5": "B-PHONE",
+    "6": "I-PHONE",
+    "7": "B-ADDRESS",
+    "8": "I-ADDRESS",
+    "9": "B-ID",
+    "10": "I-ID",
+    "11": "B-CARD",
+    "12": "I-CARD",
+    "13": "B-IBAN",
+    "14": "I-IBAN"
+  },
+  "stats_after_fusion": {
+    "train": {
+      "count": 78255,
+      "entities_after_fusion": {
+        "NAME": 62754,
+        "EMAIL": 9651,
+        "PHONE": 13131,
+        "ADDRESS": 20555,
+        "ID": 14601,
+        "CARD": 1652,
+        "IBAN": 0
+      }
+    },
+    "val": {
+      "count": 11180,
+      "entities_after_fusion": {
+        "NAME": 8980,
+        "EMAIL": 1306,
+        "PHONE": 1851,
+        "ADDRESS": 2992,
+        "ID": 2055,
+        "CARD": 258,
+        "IBAN": 0
+      }
+    },
+    "test": {
+      "count": 22447,
+      "entities_after_fusion": {
+        "NAME": 17935,
+        "EMAIL": 2851,
+        "PHONE": 3763,
+        "ADDRESS": 5954,
+        "ID": 3988,
+        "CARD": 494,
+        "IBAN": 0
+      }
+    }
+  }
+}

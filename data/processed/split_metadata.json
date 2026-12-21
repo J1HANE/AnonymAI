@@ -1,0 +1,112 @@
+{
+  "seed": 42,
+  "strategy": "test = validation officielle Ai4Privacy ; train / val = découpage stratifié par région (87.5% / 12.5%) du train officiel",
+  "raw_counts": {
+    "fr_train": 89670,
+    "fr_validation": 22466
+  },
+  "cleaning": {
+    "textes_vides": 2,
+    "doublons_retires": 252,
+    "espaces_entites_corriges": 931,
+    "entites_invalides_ignorees": 0
+  },
+  "splits": {
+    "train": {
+      "count": 78255,
+      "avg_length_chars": 126.4,
+      "regions": {
+        "CA": 25388,
+        "CH": 26512,
+        "FR": 26355
+      },
+      "total_entities": 180036,
+      "labels": {
+        "GIVENNAME": 57120,
+        "SURNAME": 21527,
+        "TELEPHONENUM": 13131,
+        "CITY": 12041,
+        "TIME": 11127,
+        "EMAIL": 9651,
+        "DATE": 8456,
+        "STREET": 7932,
+        "BUILDINGNUM": 7065,
+        "IDCARDNUM": 6375,
+        "TITLE": 5735,
+        "AGE": 3792,
+        "PASSPORTNUM": 3086,
+        "ZIPCODE": 3078,
+        "SEX": 1870,
+        "TAXNUM": 1866,
+        "SOCIALNUM": 1712,
+        "CREDITCARDNUMBER": 1652,
+        "DRIVERLICENSENUM": 1562,
+        "GENDER": 1258
+      }
+    },
+    "val": {
+      "count": 11180,
+      "avg_length_chars": 125.2,
+      "regions": {
+        "CA": 3627,
+        "CH": 3788,
+        "FR": 3765
+      },
+      "total_entities": 25704,
+      "labels": {
+        "GIVENNAME": 8137,
+        "SURNAME": 3080,
+        "TELEPHONENUM": 1851,
+        "CITY": 1735,
+        "TIME": 1530,
+        "EMAIL": 1306,
+        "DATE": 1241,
+        "STREET": 1178,
+        "BUILDINGNUM": 1053,
+        "IDCARDNUM": 889,
+        "TITLE": 835,
+        "AGE": 548,
+        "ZIPCODE": 474,
+        "PASSPORTNUM": 448,
+        "CREDITCARDNUMBER": 258,
+        "SEX": 251,
+        "TAXNUM": 251,
+        "DRIVERLICENSENUM": 234,
+        "SOCIALNUM": 233,
+        "GENDER": 172
+      }
+    },
+    "test": {
+      "count": 22447,
+      "avg_length_chars": 126.2,
+      "regions": {
+        "CA": 7218,
+        "CH": 7536,
+        "FR": 7693
+      },
+      "total_entities": 51511,
+      "labels": {
+        "GIVENNAME": 16351,
+        "SURNAME": 6039,
+        "TELEPHONENUM": 3763,
+        "CITY": 3428,
+        "TIME": 3256,
+        "EMAIL": 2851,
+        "DATE": 2448,
+        "STREET": 2289,
+        "BUILDINGNUM": 2055,
+        "IDCARDNUM": 1701,
+        "TITLE": 1612,
+        "AGE": 1142,
+        "ZIPCODE": 941,
+        "PASSPORTNUM": 853,
+        "TAXNUM": 516,
+        "SEX": 506,
+        "CREDITCARDNUMBER": 494,
+        "SOCIALNUM": 481,
+        "DRIVERLICENSENUM": 437,
+        "GENDER": 348
+      }
+    }
+  }
+}

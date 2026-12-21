@@ -5,3 +5,7 @@ __pycache__/
 data/raw/
 models/
 .DS_Store
+
+# Données traitées volumineuses : régénérables via scripts (téléchargement + preparation.py)
+data/processed/*.jsonl
+!data/maison_*/*.jsonl

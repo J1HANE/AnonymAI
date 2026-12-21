@@ -1,0 +1,140 @@
+{
+  "seed": 42,
+  "methode": "regex + lexiques (entités exactes, span-level F1)",
+  "evaluations": {
+    "ai4privacy_test": {
+      "NAME": {
+        "precision": 0.6205,
+        "rappel": 0.1993,
+        "f1": 0.3017,
+        "tp": 3574,
+        "fp": 2186,
+        "fn": 14361
+      },
+      "EMAIL": {
+        "precision": 0.6795,
+        "rappel": 0.6791,
+        "f1": 0.6793,
+        "tp": 1936,
+        "fp": 913,
+        "fn": 915
+      },
+      "PHONE": {
+        "precision": 0.6296,
+        "rappel": 0.8352,
+        "f1": 0.718,
+        "tp": 3143,
+        "fp": 1849,
+        "fn": 620
+      },
+      "ADDRESS": {
+        "precision": 0.5082,
+        "rappel": 0.4187,
+        "f1": 0.4591,
+        "tp": 2493,
+        "fp": 2413,
+        "fn": 3461
+      },
+      "ID": {
+        "precision": 0.6744,
+        "rappel": 0.3511,
+        "f1": 0.4617,
+        "tp": 1400,
+        "fp": 676,
+        "fn": 2588
+      },
+      "CARD": {
+        "precision": 0.4435,
+        "rappel": 0.9858,
+        "f1": 0.6118,
+        "tp": 487,
+        "fp": 611,
+        "fn": 7
+      },
+      "IBAN": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "micro": {
+        "precision": 0.6011,
+        "rappel": 0.3725,
+        "f1": 0.46,
+        "tp": 13033,
+        "fp": 8648,
+        "fn": 21952
+      },
+      "macro_f1": 0.4617
+    },
+    "maison_test": {
+      "NAME": {
+        "precision": 0.6111,
+        "rappel": 0.3143,
+        "f1": 0.4151,
+        "tp": 11,
+        "fp": 7,
+        "fn": 24
+      },
+      "EMAIL": {
+        "precision": 0.45,
+        "rappel": 0.45,
+        "f1": 0.45,
+        "tp": 9,
+        "fp": 11,
+        "fn": 11
+      },
+      "PHONE": {
+        "precision": 0.5556,
+        "rappel": 0.5,
+        "f1": 0.5263,
+        "tp": 5,
+        "fp": 4,
+        "fn": 5
+      },
+      "ADDRESS": {
+        "precision": 0.5217,
+        "rappel": 0.3636,
+        "f1": 0.4286,
+        "tp": 12,
+        "fp": 11,
+        "fn": 21
+      },
+      "ID": {
+        "precision": 0.1389,
+        "rappel": 0.2381,
+        "f1": 0.1754,
+        "tp": 5,
+        "fp": 31,
+        "fn": 16
+      },
+      "CARD": {
+        "precision": 0.6154,
+        "rappel": 1.0,
+        "f1": 0.7619,
+        "tp": 8,
+        "fp": 5,
+        "fn": 0
+      },
+      "IBAN": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "tp": 19,
+        "fp": 0,
+        "fn": 0
+      },
+      "micro": {
+        "precision": 0.5,
+        "rappel": 0.4726,
+        "f1": 0.4859,
+        "tp": 69,
+        "fp": 69,
+        "fn": 77
+      },
+      "macro_f1": 0.5368
+    }
+  }
+}
