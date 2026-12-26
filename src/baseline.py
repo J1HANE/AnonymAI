@@ -21,10 +21,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 SEED = 42
-DOSSIER_PROCESSED = Path("data/processed")
-DOSSIER_MAISON_TRAIN = Path("data/maison_train")
-DOSSIER_MAISON_TEST = Path("data/maison_test")
-DOSSIER_SCORES = Path("results/scores")
+RACINE = Path(__file__).resolve().parents[1]
+DOSSIER_PROCESSED = RACINE / "data/processed"
+DOSSIER_MAISON_TRAIN = RACINE / "data/maison_train"
+DOSSIER_MAISON_TEST = RACINE / "data/maison_test"
+DOSSIER_SCORES = RACINE / "results/scores"
 
 CLASSES_CIBLES = ["NAME", "EMAIL", "PHONE", "ADDRESS", "ID", "CARD", "IBAN"]
 
@@ -492,18 +493,12 @@ def spans_or(privacy_mask, mapping=None):
     return spans
 
 
-def evaluation(exemples, lexiques, nom_evaluation):
-    """Calcule le F1 entité (span exact) par classe et global."""
+def score_spans(paires):
+    """Protocole commun : ensembles de (début, fin, classe) par texte."""
     stats = {
         c: {"tp": 0, "fp": 0, "fn": 0} for c in CLASSES_CIBLES
     }
-    n_textes = 0
-    for ex in exemples:
-        texte = ex["source_text"]
-        # Les fichiers *_bio.jsonl et maison contiennent déjà les classes cibles.
-        gold = set(spans_or(ex["privacy_mask"]))
-        pred = set(detecter_entites(texte, lexiques))
-        n_textes += 1
+    for gold, pred in paires:
         for d, f, c in gold & pred:
             stats[c]["tp"] += 1
         for d, f, c in pred - gold:
@@ -534,6 +529,17 @@ def evaluation(exemples, lexiques, nom_evaluation):
     }
     f1s = [resultats[c]["f1"] for c in CLASSES_CIBLES]
     resultats["macro_f1"] = round(sum(f1s) / len(f1s), 4)
+    return resultats
+
+
+def evaluation(exemples, lexiques, nom_evaluation):
+    """Calcule le F1 entité (span exact) par classe et global."""
+    paires = (
+        (set(spans_or(ex["privacy_mask"])), set(detecter_entites(ex["source_text"], lexiques)))
+        for ex in exemples
+    )
+    resultats = score_spans(paires)
+    n_textes = len(exemples)
     print(f"[{nom_evaluation}] {n_textes} textes | micro-F1 = {resultats['micro']['f1']} "
           f"| macro-F1 = {resultats['macro_f1']}")
     for c in CLASSES_CIBLES:
