@@ -138,3 +138,42 @@ class BioDataset(Dataset):
 
     def __getitem__(self, index):
         return self.features[index]
+
+
+def prepare_datasets(tokenizer, *, augmented=False, max_length=128, limit=None):
+    """B ou C avec la même validation. Aucun accès aux fichiers de test."""
+    _, label2id, _ = load_labels(LABELS_PATH)
+
+    def read(path):
+        return islice(iter_jsonl(path), limit)
+
+    def training_rows():
+        yield from read(TRAIN_PATH)
+        if augmented:
+            yield from read(MAISON_PATH)
+
+    train = BioDataset(training_rows(), tokenizer, label2id, max_length)
+    val = BioDataset(read(VAL_PATH), tokenizer, label2id, max_length)
+    collator = DataCollatorForTokenClassification(tokenizer, label_pad_token_id=IGNORE)
+    return train, val, collator
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--augmented", action="store_true")
+    parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--max-length", type=int, default=128)
+    parser.add_argument("--limit", type=int, help="Nombre de textes par fichier")
+    args = parser.parse_args()
+    tokenizer = load_tokenizer(local_files_only=args.offline)
+    train, val, collator = prepare_datasets(
+        tokenizer, augmented=args.augmented, max_length=args.max_length, limit=args.limit
+    )
+    for name, split in [("Train", train), ("Validation", val)]:
+        print(name, split.num_examples, "textes,", len(split), "fenêtres")
+    batch = collator([train[0], val[0]])
+    print("Lot :", batch["input_ids"].shape)
+    _, _, id2label = load_labels(LABELS_PATH)
+    for sample in [train[0], train[-1], val[0]]:
+        tokens = tokenizer.convert_ids_to_tokens(sample["input_ids"])
+        print(list(zip(tokens, [id2label.get(i, IGNORE) for i in sample["labels"]]))[:25])
