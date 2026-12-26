@@ -1,0 +1,26 @@
+{
+  "ai4privacy_test_A": {
+    "textes_avec_erreur": 16761,
+    "entites_partiellement_ou_totalement_exposees": 17492
+  },
+  "ai4privacy_test_B": {
+    "textes_avec_erreur": 382,
+    "entites_partiellement_ou_totalement_exposees": 87
+  },
+  "ai4privacy_test_C": {
+    "textes_avec_erreur": 383,
+    "entites_partiellement_ou_totalement_exposees": 90
+  },
+  "maison_test_A": {
+    "textes_avec_erreur": 96,
+    "entites_partiellement_ou_totalement_exposees": 44
+  },
+  "maison_test_B": {
+    "textes_avec_erreur": 71,
+    "entites_partiellement_ou_totalement_exposees": 16
+  },
+  "maison_test_C": {
+    "textes_avec_erreur": 7,
+    "entites_partiellement_ou_totalement_exposees": 0
+  }
+}
