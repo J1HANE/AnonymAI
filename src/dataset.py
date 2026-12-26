@@ -46,3 +46,35 @@ def load_labels(file_path):
             or label2id != {tag: i for i, tag in id2label.items()}):
         raise ValueError("Correspondances BIO incohérentes")
     return bio_labels, label2id, id2label
+
+
+# Ces caractères isolés du corpus disparaissent à la normalisation SentencePiece.
+EMPTY_TOKENS = frozenset("\ufeff\u200b\u200f\u200c\ufffd\u200e\u200d")
+MAISON_PATH = ROOT_DIR / "data" / "maison_train" / "maison_train.jsonl"
+CHECKPOINT = "almanach/camembert-base"
+IGNORE = -100
+
+
+def load_tokenizer(checkpoint=CHECKPOINT, *, local_files_only=False):
+    tokenizer = AutoTokenizer.from_pretrained(
+        checkpoint, use_fast=True, local_files_only=local_files_only
+    )
+    if not tokenizer.is_fast:
+        raise ValueError("Un tokenizer rapide est nécessaire pour word_ids().")
+    return tokenizer
+
+
+def as_bio(row):
+    """Conserve les annotations existantes ou convertit les positions maison."""
+    if "tokens" in row or "bio_tags" in row:
+        words, tags = row["tokens"], row["bio_tags"]
+    else:
+        text = row["source_text"]
+        for entity in row["privacy_mask"]:
+            start, end = entity["start"], entity["end"]
+            if not 0 <= start < end <= len(text) or text[start:end] != entity["value"]:
+                raise ValueError(f"Position invalide : {row['uid']}")
+        words, tags = convertir_en_bio(text, row["privacy_mask"])
+    if not words or len(words) != len(tags):
+        raise ValueError(f"Tokens et étiquettes incompatibles : {row['uid']}")
+    return words, tags
