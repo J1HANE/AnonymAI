@@ -7,9 +7,9 @@ from torch.utils.data import Dataset
 from transformers import AutoTokenizer, DataCollatorForTokenClassification
 
 if __package__:
-    from .preparation import convertir_en_bio
+    from .preparation import REGEX_TOKEN, convertir_en_bio
 else:
-    from preparation import convertir_en_bio
+    from preparation import REGEX_TOKEN, convertir_en_bio
 
 # Chemins du projet
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -100,14 +100,22 @@ def align_labels(word_ids, tags, label2id, previous=None):
 class BioDataset(Dataset):
     """Fenêtres sans chevauchement. Le padding est effectué par lot."""
 
-    def __init__(self, rows, tokenizer, label2id, max_length=128):
+    def __init__(self, rows, tokenizer, label2id, max_length=128, *, track_spans=False):
         if not tokenizer.num_special_tokens_to_add(pair=False) < max_length <= tokenizer.model_max_length:
             raise ValueError("Longueur maximale incompatible avec le tokenizer")
         self.features = []
+        self.documents = []
+        self.windows = []
         self.num_examples = 0
         rows = iter(rows)
         while batch := list(islice(rows, 256)):
             words, tags = zip(*(as_bio(row) for row in batch))
+            if track_spans:
+                for row, tokens in zip(batch, words):
+                    matches = list(REGEX_TOKEN.finditer(row["source_text"]))
+                    if [m.group() for m in matches] != tokens:
+                        raise ValueError(f"Positions incompatibles : {row['uid']}")
+                    self.documents.append(([m.span() for m in matches], row["privacy_mask"]))
             inputs = [
                 [tokenizer.unk_token if w in EMPTY_TOKENS else w for w in tokens]
                 for tokens in words
@@ -120,6 +128,15 @@ class BioDataset(Dataset):
             previous = [None] * len(batch)
             for i, source in enumerate(encoded["overflow_to_sample_mapping"]):
                 ids = encoded.word_ids(batch_index=i)
+                if track_spans:
+                    # Seul le premier sous-mot décide du tag du mot, même entre fenêtres.
+                    last = previous[source]
+                    starts = []
+                    for pos, word in enumerate(ids):
+                        if word is not None and word != last:
+                            starts.append((pos, word))
+                            last = word
+                    self.windows.append((self.num_examples + source, starts))
                 labels, previous[source] = align_labels(
                     ids, tags[source], label2id, previous[source]
                 )
@@ -153,7 +170,7 @@ def prepare_datasets(tokenizer, *, augmented=False, max_length=128, limit=None):
             yield from read(MAISON_PATH)
 
     train = BioDataset(training_rows(), tokenizer, label2id, max_length)
-    val = BioDataset(read(VAL_PATH), tokenizer, label2id, max_length)
+    val = BioDataset(read(VAL_PATH), tokenizer, label2id, max_length, track_spans=True)
     collator = DataCollatorForTokenClassification(tokenizer, label_pad_token_id=IGNORE)
     return train, val, collator
 
