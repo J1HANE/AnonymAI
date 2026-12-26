@@ -29,6 +29,10 @@ Les scores exigent la classe et les limites exactes de chaque entité. Le lot ma
 
 [Validation](results/validation.md) · [Évaluation et limites](results/evaluation_finale.md) · [Analyse reproductible](notebooks/05_results_analysis.ipynb)
 
+L’application conserve aussi les références de commande au format \`CMD-20AA-NNNN\` après « commande », « commande numéro » ou « commande n° ». Seules les détections ID et PHONE entièrement comprises dans cette référence sont écartées. Les résultats expérimentaux ne comprennent pas cette règle. Vérifiez si la référence elle-même peut identifier un client avant de partager le texte.
+
+Après une expression de contact explicite comme « contacter au », l’application reclasse une détection ID en PHONE si ses limites correspondent exactement à un numéro marocain reconnu (05, 06, 07 ou équivalent en +212). Cette correction intervient après la prédiction et ne modifie pas les scores publiés.
+
 ## Structure du projet
 
 ```text

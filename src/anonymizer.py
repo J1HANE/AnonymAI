@@ -1,5 +1,6 @@
 """Masquage local avec positions dans le texte original, fin exclue."""
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -38,6 +39,39 @@ def lexicons():
     return construire_lexiques()
 
 
+ORDER_REFERENCE = re.compile(
+    r"\bcommande[ \t]+(?:(?:numéro|numero|n[°º])[ \t]*)?"
+    r"(?P<ref>CMD-20[0-9]{2}-[0-9]{4})(?=$|\s|[,;:!?)]|\.(?=\s|$))",
+    re.IGNORECASE,
+)
+
+
+CONTACT_PHONE = re.compile(
+    r"\b(?:(?:contacter|contactez-moi|appeler|appelez-moi|joignable)[ \t]+(?:au|sur le)"
+    r"|t[ée]l(?:[ée]phone|\.)?(?:[ \t]+est)?)[ \t]*:?[ \t]*"
+    r"(?P<number>(?:0|\+212[ \t.-]?)[567](?:[ \t.-]?[0-9]){8})"
+    r"(?![\w@]|[ \t.-]+[0-9])",
+    re.IGNORECASE,
+)
+
+
+def postprocess(text, spans):
+    """Applique les règles de présentation sans modifier les scores des modèles."""
+    references = [m.span("ref") for m in ORDER_REFERENCE.finditer(text)]
+    phones = {m.span("number") for m in CONTACT_PHONE.finditer(text)}
+    result = []
+    for start, end, label in spans:
+        if label in {"ID", "PHONE"} and any(a <= start < end <= b for a, b in references):
+            continue
+        if label == "ID" and (start, end) in phones:
+            label = "PHONE"
+        if label == "EMAIL":
+            while end > start + 1 and text[end - 1] in ".,;:!?":
+                end -= 1
+        result.append((start, end, label))
+    return result
+
+
 def detect(text, key):
     if key not in available():
         raise ValueError("Modèle indisponible. Vérifiez les fichiers du modèle.")
@@ -51,14 +85,7 @@ def detect(text, key):
         row = dict(uid="demo", source_text=text, tokens=tokens,
                    bio_tags=["O"] * len(tokens), privacy_mask=[])
         spans = sorted(predict(model, tokenizer, [row], batch_size=8)[0])
-    # Correction de présentation uniquement, sans changer le protocole de test.
-    result = []
-    for start, end, label in spans:
-        if label == "EMAIL":
-            while end > start + 1 and text[end - 1] in ".,;:!?":
-                end -= 1
-        result.append((start, end, label))
-    return result
+    return postprocess(text, spans)
 
 
 def mask(text, spans):
