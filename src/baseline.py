@@ -21,10 +21,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 SEED = 42
-DOSSIER_PROCESSED = Path("data/processed")
-DOSSIER_MAISON_TRAIN = Path("data/maison_train")
-DOSSIER_MAISON_TEST = Path("data/maison_test")
-DOSSIER_SCORES = Path("results/scores")
+RACINE = Path(__file__).resolve().parents[1]
+DOSSIER_PROCESSED = RACINE / "data/processed"
+DOSSIER_MAISON_TRAIN = RACINE / "data/maison_train"
+DOSSIER_MAISON_TEST = RACINE / "data/maison_test"
+DOSSIER_SCORES = RACINE / "results/scores"
 
 CLASSES_CIBLES = ["NAME", "EMAIL", "PHONE", "ADDRESS", "ID", "CARD", "IBAN"]
 
