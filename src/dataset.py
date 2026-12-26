@@ -78,3 +78,63 @@ def as_bio(row):
     if not words or len(words) != len(tags):
         raise ValueError(f"Tokens et étiquettes incompatibles : {row['uid']}")
     return words, tags
+
+
+def align_labels(word_ids, tags, label2id, previous=None):
+    """Le premier fragment conserve B-, les suivants passent à I-."""
+    labels = []
+    for word in word_ids:
+        if word is None:
+            labels.append(IGNORE)
+            continue
+        if word != previous and word != (0 if previous is None else previous + 1):
+            raise ValueError(f"Indice de mot inattendu : {word} après {previous}")
+        tag = tags[word]
+        if word == previous and tag.startswith("B-"):
+            tag = "I-" + tag[2:]
+        labels.append(label2id[tag])
+        previous = word
+    return labels, previous
+
+
+class BioDataset(Dataset):
+    """Fenêtres sans chevauchement. Le padding est effectué par lot."""
+
+    def __init__(self, rows, tokenizer, label2id, max_length=128):
+        if not tokenizer.num_special_tokens_to_add(pair=False) < max_length <= tokenizer.model_max_length:
+            raise ValueError("Longueur maximale incompatible avec le tokenizer")
+        self.features = []
+        self.num_examples = 0
+        rows = iter(rows)
+        while batch := list(islice(rows, 256)):
+            words, tags = zip(*(as_bio(row) for row in batch))
+            inputs = [
+                [tokenizer.unk_token if w in EMPTY_TOKENS else w for w in tokens]
+                for tokens in words
+            ]
+            encoded = tokenizer(
+                inputs, is_split_into_words=True, truncation=True,
+                max_length=max_length, return_overflowing_tokens=True,
+                padding=False, return_token_type_ids=False,
+            )
+            previous = [None] * len(batch)
+            for i, source in enumerate(encoded["overflow_to_sample_mapping"]):
+                ids = encoded.word_ids(batch_index=i)
+                labels, previous[source] = align_labels(
+                    ids, tags[source], label2id, previous[source]
+                )
+                self.features.append({
+                    "input_ids": encoded["input_ids"][i],
+                    "attention_mask": encoded["attention_mask"][i],
+                    "labels": labels,
+                })
+            for j, tokens in enumerate(words):
+                if previous[j] != len(tokens) - 1:
+                    raise ValueError(f"Fin de texte manquante : {batch[j]['uid']}")
+            self.num_examples += len(batch)
+
+    def __len__(self):
+        return len(self.features)
+
+    def __getitem__(self, index):
+        return self.features[index]
