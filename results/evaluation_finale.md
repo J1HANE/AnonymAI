@@ -35,6 +35,12 @@ Les six faux négatifs de C concernent des adresses. Aux indices 69 et 87, le mo
 
 ## Portée des conclusions
 
+L’audit complémentaire recompte les entités dont au moins une lettre ou un chiffre annoté se trouve hors des segments prédits. Sur Ai4Privacy, il en reste 87 pour B et 90 pour C, malgré un micro-F1 identique à deux décimales. Sur le test marocain, ce nombre passe de 16 à 0. Le calcul ignore la ponctuation, les indices indirects et les informations absentes des annotations. Il ne mesure donc pas le risque complet de réidentification.
+
+![Comparaison du micro-F1](figures/test_f1.png)
+![Rappel par classe](figures/test_rappel.png)
+![Faux positifs et faux négatifs](figures/test_errors.png)
+
 Les résultats soutiennent l’hypothèse d’un gain de généralisation sur ce test synthétique. Après remplacement de chaque entité annotée par sa classe, les 48 formulations distinctes du test marocain ne présentent aucune égalité exacte avec les 66 formulations du lot marocain d’entraînement. Ce contrôle laisse possibles des formulations proches. Une seule graine et des effectifs faibles par classe limitent l’extrapolation aux documents réels. Le taux de faux masquage des références métier reste à mesurer sur des exemples annotés à cet effet.
 
 [Tableau complet par classe](scores/final_comparaison.csv) · [Scores et empreintes des modèles](scores/final_scores.json)
