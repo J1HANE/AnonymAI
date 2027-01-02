@@ -16,6 +16,16 @@ python app.py
 
 Ouvrez l’adresse locale affichée par Gradio. La méthode A utilise uniquement les données du dépôt. Pour activer B et C, placez les ZIP des dossiers `best` dans `models/`, puis lancez `python -m scripts.import_models` avant de redémarrer l’application. L’import vérifie les empreintes des poids consignées dans les résultats. Les poids restent hors de Git. Pour de nouveaux entraînements, utilisez directement les répertoires `models/camembert_base/best` et `models/camembert_augmented/best`.
 
+### Lancement avec Docker
+
+Depuis la racine du projet (avec Docker Desktop lancé) :
+
+```bash
+docker compose up --build
+```
+
+L’interface est ensuite accessible sur `http://localhost:7860`. Le dossier local `models/` est monté automatiquement dans le conteneur pour activer les méthodes B et C sans reconstruire l’image.
+
 Choisissez une méthode, chargez l’exemple fictif puis cliquez sur **Masquer les données**. Le panneau des entités contient les valeurs originales. **Effacer** vide l’affichage. Une relecture humaine reste nécessaire avant tout partage. Le masquage automatique ne garantit pas l’anonymat.
 
 ## Résultats sur les tests réservés
