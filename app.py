@@ -82,5 +82,9 @@ def build():
 
 
 if __name__ == "__main__":
-    build().launch(server_name="127.0.0.1", share=False, footer_links=[],
+    # 127.0.0.1 en local ; 0.0.0.0 dans Docker, sur Render (PORT/RENDER) ou HF Spaces
+    is_cloud = bool(os.getenv("SPACE_ID") or os.getenv("RENDER") or os.getenv("PORT"))
+    server_name = os.getenv("GRADIO_SERVER_NAME", "0.0.0.0" if is_cloud else "127.0.0.1")
+    server_port = int(os.getenv("GRADIO_SERVER_PORT") or os.getenv("PORT") or "7860")
+    build().launch(server_name=server_name, server_port=server_port, share=False, footer_links=[],
                    theme=gr.themes.Soft(primary_hue="teal", neutral_hue="slate"), css=CSS)
