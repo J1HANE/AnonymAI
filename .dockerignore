@@ -1,0 +1,18 @@
+# Fichiers ignorés lors de la construction de l'image Docker
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Données brutes, notebooks et résultats non nécessaires à la démo
+data/raw/
+notebooks/
+results/
+docs/
+tests/
+scripts/
+
+# Les poids entraînés sont montés en volume dans docker-compose.yml
+models/
